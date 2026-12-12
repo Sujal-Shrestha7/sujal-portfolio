@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Sujal Shrestha — Software Engineer</title>
+
+  <meta
+    name="description"
+    content="Sujal Shrestha — Software Engineer building modern digital products, SaaS platforms and web applications."
+  />
+
+  <style>
+    /* =========================================================
+       RESET
+    ========================================================= */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0a0a0a;
+      color: #f4f1eb;
+      font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    ::selection {
+      background: #f4f1eb;
+      color: #0a0a0a;
+    }
+
+    /* =========================================================
+       VARIABLES
+    ========================================================= */
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --surface-2: #151515;
+      --line: rgba(255, 255, 255, 0.1);
+      --muted: #858585;
+      --soft: #b6b3ad;
+      --white: #f4f1eb;
+      --accent: #c7a46a;
+      --max: 1280px;
+    }
+
+    /* =========================================================
+       CURSOR
+    ========================================================= */
+
+    .cursor {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fff;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: difference;
+    }
+
+    /* =========================================================
+       NAVIGATION
+    ========================================================= */
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+
+      padding: 28px 5vw;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      transition: 0.4s ease;
+    }
+
+    nav.scrolled {
+      padding: 18px 5vw;
+
+      background: rgba(10, 10, 10, 0.82);
+      backdrop-filter: blur(20px);
+
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      position: relative;
+
+      color: #aaa;
+      font-size: 12px;
+
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-contact {
+      padding: 10px 16px;
+
+      border: 1px solid var(--line);
+      border-radius: 100px;
+
+      color: #fff !important;
+    }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+
+    .hero {
+      min-height: 100vh;
+
+      max-width: var(--max);
+      margin: auto;
+
+      padding:
+        160px 5vw
+        100px;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+      position: relative;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      color: var(--muted);
+
+      text-transform: uppercase;
+      letter-spacing: 3px;
+
+      font-size: 11px;
+
+      margin-bottom: 30px;
+    }
+
+    .eyebrow-line {
+      width: 45px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      max-width: 1100px;
+
+      font-size: clamp(60px, 10vw, 145px);
+
+      line-height: 0.87;
+
+      letter-spacing: -7px;
+
+      font-weight: 500;
+
+      text-transform: uppercase;
+    }
+
+    .hero h1 .outline {
+      color: transparent;
+
+      -webkit-text-stroke: 1px #777;
+
+      font-style: italic;
+    }
+
+    .hero-bottom {
+      margin-top: 70px;
+
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+
+      gap: 50px;
+    }
+
+    .hero-description {
+      max-width: 460px;
+
+      color: #929292;
+
+      font-size: 16px;
+
+      line-height: 1.8;
+    }
+
+    .hero-description strong {
+      color: #ddd;
+      font-weight: 500;
+    }
+
+    .scroll-indicator {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      color: #777;
+
+      font-size: 10px;
+
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .scroll-line {
+      width: 50px;
+      height: 1px;
+
+      background: #555;
+    }
+
+    /* =========================================================
+       INTRO
+    ========================================================= */
+
+    .intro {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .intro-inner {
+      max-width: var(--max);
+      margin: auto;
+
+      padding: 120px 5vw;
+
+      display: grid;
+
+      grid-template-columns: 0.35fr 1fr;
+
+      gap: 80px;
+    }
+
+    .section-number {
+      color: var(--accent);
+
+      font-size: 11px;
+
+      letter-spacing: 2px;
+    }
+
+    .intro-text {
+      max-width: 900px;
+    }
+
+    .intro-text p {
+      font-size: clamp(32px, 4vw, 58px);
+
+      line-height: 1.1;
+
+      letter-spacing: -2px;
+
+      color: #ddd;
+    }
+
+    .intro-text span {
+      color: #666;
+    }
+
+    /* =========================================================
+       WORK
+    ========================================================= */
+
+    .work {
+      max-width: var(--max);
+      margin: auto;
+
+      padding: 130px 5vw;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+
+      margin-bottom: 70px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(48px, 7vw, 90px);
+
+      font-weight: 500;
+
+      line-height: 0.9;
+
+      letter-spacing: -5px;
+
+      text-transform: uppercase;
+    }
+
+    .section-heading p {
+      max-width: 260px;
+
+      color: var(--muted);
+
+      font-size: 12px;
+
+      line-height: 1.7;
+    }
+
+    /* PROJECT */
+
+    .project {
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      min-height: 580px;
+
+      border-top: 1px solid var(--line);
+
+      padding: 35px 0;
+
+      gap: 60px;
+    }
+
+    .project:nth-child(even) {
+      direction: rtl;
+    }
+
+    .project:nth-child(even) .project-info {
+      direction: ltr;
+    }
+
+    .project:nth-child(even) .project-visual {
+      direction: ltr;
+    }
+
+    .project-info {
+      display: flex;
+
+      flex-direction: column;
+
+      justify-content: space-between;
+
+      padding: 20px 0;
+    }
+
+    .project-meta {
+      display: flex;
+
+      justify-content: space-between;
+
+      color: #686868;
+
+      font-size: 10px;
+
+      text-transform: uppercase;
+
+      letter-spacing: 1.5px;
+    }
+
+    .project-title {
+      font-size: clamp(38px, 5vw, 68px);
+
+      font-weight: 400;
+
+      letter-spacing: -3px;
+
+      line-height: 0.95;
+
+      margin: 35px 0 20px;
+    }
+
+    .project-description {
+      max-width: 430px;
+
+      color: #858585;
+
+      font-size: 14px;
+
+      line-height: 1.8;
+    }
+
+    .project-stack {
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 8px;
+
+      margin-top: 30px;
+    }
+
+    .project-stack span {
+      padding: 7px 11px;
+
+      border: 1px solid #292929;
+
+      border-radius: 100px;
+
+      color: #888;
+
+      font-size: 10px;
+
+      text-transform: uppercase;
+
+      letter-spacing: 1px;
+    }
+
+    .project-link {
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+      width: fit-content;
+
+      margin-top: 35px;
+
+      color: #fff;
+
+      font-size: 11px;
+
+      text-transform: uppercase;
+
+      letter-spacing: 1.5px;
+    }
+
+    .project-link span {
+      transition: 0.3s;
+    }
+
+    .project-link:hover span {
+      transform: translateX(7px);
+    }
+
+    /* PROJECT VISUAL */
+
+    .project-visual {
+      position: relative;
+
+      min-height: 500px;
+
+      overflow: hidden;
+
+      background: #121212;
+
+      border: 1px solid #222;
+    }
+
+    .visual-one {
+      background:
+        radial-gradient(
+          circle at 25% 20%,
+          #453a28,
+          transparent 35%
+        ),
+        radial-gradient(
+          circle at 80% 80%,
+          #1b1b1b,
+          transparent 45%
+        ),
+        #0e0e0e;
+    }
+
+    .visual-two {
+      background:
+        radial-gradient(
+          circle at 75% 25%,
+          #27343a,
+          transparent 35%
+        ),
+        #0e0e0e;
+    }
+
+    .visual-three {
+      background:
+        radial-gradient(
+          circle at 30% 70%,
+          #352d40,
+          transparent 40%
+        ),
+        #0e0e0e;
+    }
+
+    .visual-four {
+      background:
+        radial-gradient(
+          circle at 70% 70%,
+          #3a3227,
+          transparent 40%
+        ),
+        #0e0e0e;
+    }
+
+    /* MOCK UI */
+
+    .mock-ui {
+      position: absolute;
+
+      width: 72%;
+      height: 70%;
+
+      top: 15%;
+      left: 14%;
+
+      background: #080808;
+
+      border: 1px solid #333;
+
+      box-shadow:
+        0 40px 100px rgba(0,0,0,0.7);
+
+      padding: 18px;
+    }
+
+    .mock-header {
+      display: flex;
+
+      justify-content: space-between;
+
+      border-bottom: 1px solid #222;
+
+      padding-bottom: 14px;
+
+      margin-bottom: 18px;
+    }
+
+    .mock-logo {
+      width: 55px;
+      height: 6px;
+
+      background: #ddd;
+    }
+
+    .mock-nav {
+      width: 100px;
+      height: 5px;
+
+      background: #333;
+    }
+
+    .mock-content {
+      display: grid;
+
+      grid-template-columns: 0.3fr 1fr;
+
+      height: calc(100% - 40px);
+
+      gap: 15px;
+    }
+
+    .mock-sidebar {
+      border-right: 1px solid #222;
+    }
+
+    .mock-sidebar div {
+      width: 65%;
+
+      height: 5px;
+
+      background: #292929;
+
+      margin: 14px 0;
+    }
+
+    .mock-main {
+      display: grid;
+
+      grid-template-columns: repeat(2, 1fr);
+
+      gap: 10px;
+    }
+
+    .mock-card {
+      background: #141414;
+
+      border: 1px solid #222;
+    }
+
+    .mock-card.large {
+      grid-column: span 2;
+    }
+
+    /* =========================================================
+       ABOUT
+    ========================================================= */
+
+    .about {
+      background: #111;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .about-inner {
+      max-width: var(--max);
+      margin: auto;
+
+      padding: 130px 5vw;
+
+      display: grid;
+
+      grid-template-columns: 0.35fr 1fr;
+
+      gap: 80px;
+    }
+
+    .about-content h2 {
+      max-width: 850px;
+
+      font-size: clamp(38px, 5vw, 70px);
+
+      font-weight: 400;
+
+      line-height: 1.05;
+
+      letter-spacing: -3px;
+
+      margin-bottom: 40px;
+    }
+
+    .about-content h2 em {
+      color: var(--accent);
+      font-family: Georgia, serif;
+    }
+
+    .about-content p {
+      max-width: 680px;
+
+      color: #858585;
+
+      font-size: 15px;
+
+      line-height: 1.9;
+
+      margin-bottom: 20px;
+    }
+
+    /* =========================================================
+       SKILLS
+    ========================================================= */
+
+    .skills {
+      max-width: var(--max);
+      margin: auto;
+
+      padding: 130px 5vw;
+    }
+
+    .skills-list {
+      margin-top: 60px;
+
+      border-top: 1px solid var(--line);
+    }
+
+    .skill {
+      display: grid;
+
+      grid-template-columns: 0.35fr 1fr;
+
+      align-items: center;
+
+      padding: 25px 0;
+
+      border-bottom: 1px solid var(--line);
+    }
+
+    .skill-number {
+      color: #555;
+
+      font-size: 11px;
+    }
+
+    .skill-name {
+      font-size: clamp(25px, 4vw, 48px);
+
+      font-weight: 400;
+
+      letter-spacing: -2px;
+
+      transition: 0.3s;
+    }
+
+    .skill:hover .skill-name {
+      color: var(--accent);
+
+      padding-left: 10px;
+    }
+
+    /* =========================================================
+       CONTACT
+    ========================================================= */
+
+    .contact {
+      min-height: 80vh;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      text-align: center;
+
+      border-top: 1px solid var(--line);
+
+      background:
+        radial-gradient(
+          circle at center,
+          #181818,
+          #090909 60%
+        );
+    }
+
+    .contact-inner {
+      padding: 100px 5vw;
+    }
+
+    .contact-label {
+      color: var(--accent);
+
+      font-size: 11px;
+
+      text-transform: uppercase;
+
+      letter-spacing: 3px;
+
+      margin-bottom: 30px;
+    }
+
+    .contact h2 {
+      font-size: clamp(55px, 10vw, 135px);
+
+      font-weight: 400;
+
+      line-height: 0.85;
+
+      letter-spacing: -7px;
+
+      text-transform: uppercase;
+
+      margin-bottom: 50px;
+    }
+
+    .contact h2 span {
+      color: transparent;
+
+      -webkit-text-stroke: 1px #777;
+
+      font-style: italic;
+    }
+
+    .contact-email {
+      display: inline-flex;
+
+      padding: 16px 25px;
+
+      border: 1px solid #333;
+
+      border-radius: 100px;
+
+      font-size: 13px;
+
+      letter-spacing: 1px;
+
+      transition: 0.3s;
+    }
+
+    .contact-email:hover {
+      background: #fff;
+      color: #000;
+    }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+
+    footer {
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-inner {
+      max-width: var(--max);
+      margin: auto;
+
+      padding: 25px 5vw;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+    }
+
+    .footer-inner p {
+      color: #555;
+
+      font-size: 10px;
+
+      text-transform: uppercase;
+
+      letter-spacing: 1.5px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-socials a {
+      color: #777;
+
+      font-size: 10px;
+
+      text-transform: uppercase;
+
+      letter-spacing: 1px;
+    }
+
+    /* =========================================================
+       ANIMATIONS
+    ========================================================= */
+
+    .fade {
+      opacity: 0;
+
+      transform: translateY(30px);
+
+      transition:
+        opacity 0.9s ease,
+        transform 0.9s ease;
+    }
+
+    .fade.visible {
+      opacity: 1;
+
+      transform: translateY(0);
+    }
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+
+    @media (max-width: 800px) {
+
+      .cursor {
+        display: none;
+      }
+
+      nav {
+        padding: 20px;
+      }
+
+      .nav-links {
+        gap: 15px;
+      }
+
+      .nav-links a:not(.nav-contact) {
+        display: none;
+      }
+
+      .hero {
+        padding:
+          140px 20px
+          80px;
+      }
+
+      .hero h1 {
+        font-size: clamp(52px, 16vw, 100px);
+        letter-spacing: -4px;
+      }
+
+      .hero-bottom {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        margin-top: 50px;
+      }
+
+      .intro-inner,
+      .about-inner {
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+
+        padding: 90px 20px;
+      }
+
+      .work,
+      .skills {
+        padding: 90px 20px;
+      }
+
+      .section-heading {
+        display: block;
+
+        margin-bottom: 50px;
+      }
+
+      .section-heading h2 {
+        margin-bottom: 25px;
+      }
+
+      .project,
+      .project:nth-child(even) {
+        grid-template-columns: 1fr;
+
+        direction: ltr;
+
+        gap: 30px;
+
+        min-height: auto;
+
+        padding: 30px 0 70px;
+      }
+
+      .project-visual {
+        min-height: 350px;
+
+        order: -1;
+      }
+
+      .mock-ui {
+        width: 82%;
+        left: 9%;
+      }
+
+      .skill {
+        grid-template-columns: 50px 1fr;
+      }
+
+      .contact {
+        min-height: 70vh;
+      }
+
+      .contact h2 {
+        letter-spacing: -4px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+
+        gap: 18px;
+
+        align-items: flex-start;
+      }
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+  <!-- CUSTOM CURSOR -->
+
+  <div class="cursor"></div>
+
+
+  <!-- =====================================================
+       NAVIGATION
+  ====================================================== -->
+
+  <nav id="navbar">
+
+    <a href="#" class="logo">
+      SUJAL<span>.</span>
+    </a>
+
+    <div class="nav-links">
+
+      <a href="#work">
+        Work
+      </a>
+
+      <a href="#about">
+        About
+      </a>
+
+      <a href="#skills">
+        Expertise
+      </a>
+
+      <a href="#contact" class="nav-contact">
+        Contact
+      </a>
+
+    </div>
+
+  </nav>
+
+
+  <!-- =====================================================
+       HERO
+  ====================================================== -->
+
+  <section class="hero">
+
+    <div class="hero-eyebrow fade">
+
+      <span class="eyebrow-line"></span>
+
+      Software Engineer · Nepal
+
+    </div>
+
+
+    <h1 class="fade">
+
+      SUJAL
+
+      <br>
+
+      <span class="outline">
+        SHRESTHA
+      </span>
+
+    </h1>
+
+
+    <div class="hero-bottom fade">
+
+      <p class="hero-description">
+
+        I design and engineer
+        <strong>digital products</strong>
+        for the web and beyond.
+
+        <br><br>
+
+        From ambitious ideas to production-ready
+        software — I care about the details,
+        the architecture and the experience.
+
+      </p>
+
+
+      <div class="scroll-indicator">
+
+        <span class="scroll-line"></span>
+
+        Scroll to explore
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       INTRO
+  ====================================================== -->
+
+  <section class="intro">
+
+    <div class="intro-inner">
+
+      <div class="section-number">
+        01 / INTRO
+      </div>
+
+      <div class="intro-text fade">
+
+        <p>
+
+          Software should feel
+
+          <span>
+            simple,
+          </span>
+
+          even when the problem
+          behind it is
+
+          <span>
+            complex.
+          </span>
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       WORK
+  ====================================================== -->
+
+  <section id="work" class="work">
+
+    <div class="section-heading">
+
+      <h2>
+        Selected<br>
+        Work
+      </h2>
+
+      <p>
+        A collection of products and platforms
+        I've worked on across education,
+        ecommerce, campaigns and mobile.
+      </p>
+
+    </div>
+
+
+    <!-- PROJECT 01 -->
+
+    <article class="project fade">
+
+      <div class="project-info">
+
+        <div>
+
+          <div class="project-meta">
+
+            <span>
+              01 — Education
+            </span>
+
+            <span>
+              2026
+            </span>
+
+          </div>
+
+
+          <h3 class="project-title">
+            NEPCLEX
+          </h3>
+
+
+          <p class="project-description">
+
+            A digital learning platform built for
+            NCLEX preparation. Designed around
+            courses, assessments, video learning,
+            progress tracking and student engagement.
+
+          </p>
+
+
+          <div class="project-stack">
+
+            <span>Nuxt</span>
+            <span>Vue</span>
+            <span>Node.js</span>
+            <span>TypeScript</span>
+
+          </div>
+
+        </div>
+
+
+        <a
+          href="https://nepclex.com"
+          target="_blank"
+          class="project-link"
+        >
+
+          Explore project
+
+          <span>→</span>
+
+        </a>
+
+      </div>
+
+
+      <div class="project-visual visual-one">
+
+        <div class="mock-ui">
+
+          <div class="mock-header">
+
+            <div class="mock-logo"></div>
+
+            <div class="mock-nav"></div>
+
+          </div>
+
+
+          <div class="mock-content">
+
+            <div class="mock-sidebar">
+
+              <div></div>
+              <div></div>
+              <div></div>
+              <div></div>
+
+            </div>
+
+
+            <div class="mock-main">
+
+              <div class="mock-card large"></div>
+
+              <div class="mock-card"></div>
+
+              <div class="mock-card"></div>
+
+              <div class="mock-card"></div>
+
+              <div class="mock-card"></div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </article>
+
+
+    <!-- PROJECT 02 -->
+
+    <article class="project fade">
+
+      <div class="project-info">
+
+        <div>
+
+          <div class="project-meta">
+
+            <span>
+              02 — Interactive
+            </span>
+
+            <span>
+              2026
+            </span>
+
+          </div>
+
+
+          <h3 class="project-title">
+            CAMPUS<br>
+            SCAN & WIN
+          </h3>
+
+
+          <p class="project-description">
+
+            An interactive campaign platform
+            combining QR-based entry, registration
+            and browser games into one engaging
+            college experience.
+
+          </p>
+
+
+          <div class="project-stack">
+
+            <span>Nuxt 4</span>
+            <span>Vue</span>
+            <span>Pinia</span>
+            <span>Tailwind</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="project-visual visual-two">
+
+        <div class="mock-ui">
+
+          <div class="mock-header">
+
+            <div class="mock-logo"></div>
+
+            <div class="mock-nav"></div>
+
+          </div>
+
+
+          <div class="mock-content">
+
+            <div class="mock-sidebar">
+
+              <div></div>
+              <div></div>
+              <div></div>
+
+            </div>
+
+
+            <div class="mock-main">
+
+              <div class="mock-card"></div>
+              <div class="mock-card"></div>
+              <div class="mock-card large"></div>
+              <div class="mock-card"></div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </article>
+
+
+    <!-- PROJECT 03 -->
+
+    <article class="project fade">
+
+      <div class="project-info">
+
+        <div>
+
+          <div class="project-meta">
+
+            <span>
+              03 — Commerce
+            </span>
+
+            <span>
+              Product
+            </span>
+
+          </div>
+
+
+          <h3 class="project-title">
+            DIGITAL<br>
+            COMMERCE
+          </h3>
+
+
+          <p class="project-description">
+
+            A modern ecommerce ecosystem with
+            administration tools, product management,
+            customer workflows and a responsive
+            shopping experience.
+
+          </p>
+
+
+          <div class="project-stack">
+
+            <span>Nuxt</span>
+            <span>Vue</span>
+            <span>TypeScript</span>
+            <span>API</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="project-visual visual-three">
+
+        <div class="mock-ui">
+
+          <div class="mock-header">
+
+            <div class="mock-logo"></div>
+
+            <div class="mock-nav"></div>
+
+          </div>
+
+
+          <div class="mock-content">
+
+            <div class="mock-sidebar">
+
+              <div></div>
+              <div></div>
+              <div></div>
+
+            </div>
+
+
+            <div class="mock-main">
+
+              <div class="mock-card large"></div>
+              <div class="mock-card"></div>
+              <div class="mock-card"></div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </article>
+
+
+    <!-- PROJECT 04 -->
+
+    <article class="project fade">
+
+      <div class="project-info">
+
+        <div>
+
+          <div class="project-meta">
+
+            <span>
+              04 — Mobile
+            </span>
+
+            <span>
+              React Native
+            </span>
+
+          </div>
+
+
+          <h3 class="project-title">
+            MOBILE<br>
+            EXPERIENCE
+          </h3>
+
+
+          <p class="project-description">
+
+            Cross-platform mobile applications
+            connecting intuitive interfaces with
+            reliable APIs, persistent storage and
+            scalable application architecture.
+
+          </p>
+
+
+          <div class="project-stack">
+
+            <span>React Native</span>
+            <span>Expo</span>
+            <span>TypeScript</span>
+            <span>MMKV</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="project-visual visual-four">
+
+        <div class="mock-ui">
+
+          <div class="mock-header">
+
+            <div class="mock-logo"></div>
+
+            <div class="mock-nav"></div>
+
+          </div>
+
+
+          <div class="mock-content">
+
+            <div class="mock-sidebar">
+
+              <div></div>
+              <div></div>
+              <div></div>
+
+            </div>
+
+
+            <div class="mock-main">
+
+              <div class="mock-card"></div>
+              <div class="mock-card"></div>
+              <div class="mock-card large"></div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </article>
+
+  </section>
+
+
+  <!-- =====================================================
+       ABOUT
+  ====================================================== -->
+
+  <section id="about" class="about">
+
+    <div class="about-inner">
+
+      <div class="section-number">
+        02 / ABOUT
+      </div>
+
+
+      <div class="about-content fade">
+
+        <h2>
+
+          More than writing code.
+          I build <em>products.</em>
+
+        </h2>
+
+
+        <p>
+
+          I'm Sujal Shrestha, a software engineer
+          interested in the space between technology,
+          product and design.
+
+        </p>
+
+
+        <p>
+
+          I work across the stack — from crafting
+          interfaces with Vue and Nuxt to designing
+          APIs, application architecture and mobile
+          experiences.
+
+        </p>
+
+
+        <p>
+
+          My approach is simple:
+          understand the problem first,
+          then build the right solution.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       SKILLS
+  ====================================================== -->
+
+  <section id="skills" class="skills">
+
+    <div class="section-heading">
+
+      <h2>
+        Expertise
+      </h2>
+
+      <p>
+        Technologies are tools.
+        The real skill is knowing
+        how and when to use them.
+      </p>
+
+    </div>
+
+
+    <div class="skills-list">
+
+      <div class="skill fade">
+
+        <span class="skill-number">
+          01
+        </span>
+
+        <span class="skill-name">
+          Frontend Engineering
+        </span>
+
+      </div>
+
+
+      <div class="skill fade">
+
+        <span class="skill-number">
+          02
+        </span>
+
+        <span class="skill-name">
+          Full-Stack Development
+        </span>
+
+      </div>
+
+
+      <div class="skill fade">
+
+        <span class="skill-number">
+          03
+        </span>
+
+        <span class="skill-name">
+          SaaS & Product Development
+        </span>
+
+      </div>
+
+
+      <div class="skill fade">
+
+        <span class="skill-number">
+          04
+        </span>
+
+        <span class="skill-name">
+          Mobile Applications
+        </span>
+
+      </div>
+
+
+      <div class="skill fade">
+
+        <span class="skill-number">
+          05
+        </span>
+
+        <span class="skill-name">
+          UI / UX Implementation
+        </span>
+
+      </div>
+
+
+      <div class="skill fade">
+
+        <span class="skill-number">
+          06
+        </span>
+
+        <span class="skill-name">
+          API & System Architecture
+        </span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       CONTACT
+  ====================================================== -->
+
+  <section id="contact" class="contact">
+
+    <div class="contact-inner fade">
+
+      <div class="contact-label">
+        Have something in mind?
+      </div>
+
+
+      <h2>
+
+        Let's build
+        <br>
+
+        <span>
+          something.
+        </span>
+
+      </h2>
+
+
+      <a
+        href="mailto:hello@sujalshrestha.com"
+        class="contact-email"
+      >
+
+        hello@sujalshrestha.com
+
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+
+  <footer>
+
+    <div class="footer-inner">
+
+      <p>
+        © 2026 Sujal Shrestha
+      </p>
+
+
+      <div class="footer-socials">
+
+        <a
+          href="https://github.com/Sujal-Shrestha7"
+          target="_blank"
+        >
+          GitHub
+        </a>
+
+        <a
+          href="https://linkedin.com"
+          target="_blank"
+        >
+          LinkedIn
+        </a>
+
+        <a href="#contact">
+          Email
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->
+
+  <script>
+
+    /* ============================
+       NAVBAR SCROLL
+    ============================ */
+
+    const navbar = document.getElementById("navbar");
+
+    window.addEventListener("scroll", () => {
+
+      if (window.scrollY > 50) {
+
+        navbar.classList.add("scrolled");
+
+      } else {
+
+        navbar.classList.remove("scrolled");
+
+      }
+
+    });
+
+
+    /* ============================
+       CUSTOM CURSOR
+    ============================ */
+
+    const cursor = document.querySelector(".cursor");
+
+    document.addEventListener("mousemove", (event) => {
+
+      cursor.style.left = event.clientX + "px";
+
+      cursor.style.top = event.clientY + "px";
+
+    });
+
+
+    /* ============================
+       SCROLL REVEAL
+    ============================ */
+
+    const observer = new IntersectionObserver(
+
+      (entries) => {
+
+        entries.forEach((entry) => {
+
+          if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+          }
+
+        });
+
+      },
+
+      {
+        threshold: 0.12
+      }
+
+    );
+
+
+    document
+      .querySelectorAll(".fade")
+      .forEach((element) => {
+
+        observer.observe(element);
+
+      });
+
+
+    /* ============================
+       MAGNETIC CONTACT BUTTON
+    ============================ */
+
+    const contactButton =
+      document.querySelector(".contact-email");
+
+    contactButton.addEventListener("mousemove", (event) => {
+
+      const rect =
+        contactButton.getBoundingClientRect();
+
+      const x =
+        event.clientX - rect.left - rect.width / 2;
+
+      const y =
+        event.clientY - rect.top - rect.height / 2;
+
+      contactButton.style.transform =
+        `translate(${x * 0.12}px, ${y * 0.12}px)`;
+
+    });
+
+
+    contactButton.addEventListener("mouseleave", () => {
+
+      contactButton.style.transform =
+        "translate(0,0)";
+
+    });
+
+  </script>
+
+</body>
+</html>
